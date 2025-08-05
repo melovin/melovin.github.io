@@ -1,0 +1,685 @@
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+  body, html {
+    height: 100%;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: url('assets/bg.jpg') no-repeat center center fixed;
+    background-size: cover;
+    overflow: hidden;
+    color: #333;
+  }
+  
+  /* Skrytí a zobrazení prvků */
+  .hidden {
+    display: none !important; /* !important pro přepsání display: flex u #login */
+  }
+  
+  .visible {
+    display: block;
+  }
+  
+  /* Login */
+  #login {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    /* Tento kontejner pouze centruje .login-box */
+  }
+
+  .login-box {
+    width: 90%;
+    max-width: 550px;
+    padding: 30px 50px;
+    text-align: center;
+    background: rgba(253, 245, 230, 0.92);
+    color: #4a3c2d;
+    box-shadow: 0 0 25px rgba(0, 0, 0, 0.4);
+    border-radius: 12px;
+    border: 2px solid #daa520;
+  }
+  
+  .input-group {
+    display: inline-block; /* Umožní centrujícímu rodiči vycentrovat tento blok */
+    text-align: left;    /* Zarovná obsah uvnitř tohoto bloku doleva */
+    margin: 10px 0 15px; /* Přidá vertikální mezeru kolem skupiny */
+  }
+  
+  .login-box input[type="text"] {
+    font-size: 1.2rem;
+    padding: 10px;
+    margin: 0; /* Odstraníme původní margin, odsazení řeší .input-group */
+    width: 250px;
+    border: 2px solid #daa520; /* zlatavá barva */
+    border-radius: 6px;
+    background-color: #fff8dc; /* světlý béžový odstín */
+    color: #333;
+    transition: border-color 0.3s;
+  }
+  
+  .login-box input[type="text"]:focus {
+    border-color: #ffc107; /* jasnější žlutá při focusu */
+    outline: none;
+  }
+  
+  .login-box button {
+    font-size: 1.1rem;
+    padding: 10px 20px;
+    cursor: pointer;
+    background: #ffcc33; /* klasická teplá žlutá */
+    border: none;
+    border-radius: 6px;
+    color: #5a3e00; /* tmavě hnědá pro kontrast */
+    font-weight: bold;
+    box-shadow: 0 4px 0 #b38f00;
+    transition: background-color 0.3s, box-shadow 0.3s, transform 0.3s;
+    transform: translateY(-4px); /* Optická korekce zarovnání */
+  }
+  
+  .login-box button:hover {
+    background: #ffdb4d; /* světlejší žlutá při hoveru */
+    box-shadow: 0 2px 0 #b38f00;
+    transform: translateY(-2px); /* Mírný posun při hoveru pro efekt stisknutí */
+  }
+  
+  .login-box p.info {
+    margin-top: 15px;
+    font-style: italic;
+    color: #b8860b; /* tmavě zlatá */
+  }
+  
+  .login-box p.login_text {
+    font-size: 1.2rem;
+    margin: 0 0 10px 0; /* Nastavíme pouze spodní margin pro odsazení od inputu */
+  }
+  
+  #error {
+    color: #b22222;
+    margin-top: 10px;
+    min-height: 20px;
+    font-weight: bold;
+  }
+
+  .input-error {
+    border-color: #b22222 !important; /* !important pro přepsání :focus stylů */
+    background-color: #ffe8e8dd !important;
+  }
+
+  /* Zčervenání tlačítka při chybě */
+  .has-error button {
+    background: #e05757;
+    box-shadow: 0 4px 0 #b22222;
+    color: white;
+  }
+  
+  /* Herní plocha */
+  #game {
+    height: 100vh;
+    position: relative;
+  }
+  
+  /* Životy */
+  .lives-container {
+    position: fixed;
+    top: 20px;
+    display: flex;
+    gap: 5px;
+    z-index: 10;
+  }
+  
+  .top-left {
+    left: 20px;
+  }
+  
+  .top-right {
+    right: 20px;
+  }
+  
+  .heart {
+    width: 30px;
+    height: 30px;
+  }
+  
+  /* Postavy - OPRAVENO */
+  #mainCharacter, #enemy {
+    position: absolute;
+    bottom: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: auto; /* Šířka se přizpůsobí obrázku */
+    transition: transform 0.1s;
+  }
+
+  #mainCharacter {
+    left: -100px; /* Odsazení od levého okraje */
+    bottom: -25px;
+  }
+
+  #enemy {
+    right: 0; /* Odsazení od pravého okraje */
+  }
+
+  #mainCharacter img, #enemy img {
+    height: 70vh; /* Výška jako 45% výšky okna pro responzivitu */
+    width: auto;  /* Automatická šířka pro zachování poměru stran */
+  }
+  
+  #mainCharacter img{
+    height: 70vh;
+    transform: rotate(-10deg); 
+  }
+
+  #enemy img{
+    height: 80vh;
+    margin-top: -20px;
+  }
+  
+  /* Animace zásahu */
+  @keyframes hit {
+    0% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    50% { transform: translateX(5px); }
+    75% { transform: translateX(-5px); }
+    100% { transform: translateX(0); }
+  }
+
+  /* Aplikace animace na postavy */
+  #mainCharacter.hit {
+    animation: hit 0.3s ease;
+  }
+
+  #enemy.hit {
+    animation: hit 0.3s ease;
+  }
+
+  /* Bubliny s textem - NOVÝ VZHLED */
+  .speech-bubble {
+    position: absolute;
+    z-index: 10;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    width: 25vw; /* Relativní šířka podle šířky viewportu */
+    min-width: 250px; /* Minimální šířka, aby nebyla bublina příliš malá */
+    max-width: 400px; /* Maximální šířka */
+    aspect-ratio: 4/3; /* Zachování poměru stran */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: #4a3c2d;
+    font-weight: bold;
+    overflow: hidden;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    hyphens: auto;
+  }
+
+  /* Text v bublině nepřítele */
+  #enemySpeech {
+    background-image: url('assets/enemy_dialogue.png');
+    background-position: center 30%;
+    bottom: 30%;
+    right: 75%;
+    transform: translateY(-20px);
+    font-size: 30px;
+    padding-top: 10%;
+    padding-bottom: 15%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+    min-height: 100px; /* Minimální výška, aby bublina nebyla příliš malá */
+  }
+
+  /* Obsah bubliny nepřítele */
+  #enemySpeech > * {
+    margin: 0;
+    padding: 0 10%;
+    width: 100%;
+    text-align: center;
+    word-break: break-word;
+    max-width: 70%;
+  }
+
+  /* Kontejner pro obsah hráčovy bubliny */
+  #playerSpeech {
+    background-image: url('assets/main_character_dialogue.png');
+    bottom: 90%;
+    left: 80%;
+    transform: translateX(-50%) translateY(-20px);
+    font-size: clamp(12px, 1.8vw, 20px); /* Zrychlení zmenšování */
+  }
+
+  /* Styly pro obsah bublin */
+  .speech-bubble > * {
+    max-width: 100%; /* Zabraňuje přetečení obsahu */
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 10; /* Maximální počet řádků */
+    line-clamp: 10; /* Standardní vlastnost pro novější prohlížeče */
+    -webkit-box-orient: vertical;
+    line-height: 1.4; /* Lepší čitelnost */
+  }
+
+  /* Skryjeme původní CSS šipku */
+  .speech-bubble::after {
+    display: none;
+  }
+  
+  /* Input a button v bublině hráče */
+  .answer-input-group {
+    position: relative; /* Nutné pro absolutní pozicování potomka */
+    width: 100%;
+    display: flex;
+  }
+  
+  #playerSpeech input[type="text"] {
+    padding-right: 35px; /* Místo pro ikonu */
+    box-sizing: border-box; /* Zajišťuje, že padding je součástí šířky */
+    width: 100%;
+    font-size: 1rem;
+    border: 2px solid #daa520;
+    border-radius: 8px;
+    background-color: #fff8dc;
+    color: #333;
+  }
+  
+  #hintIcon {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    font-weight: bold;
+    background-color: #daa520;
+    color: white;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    transition: background-color 0.3s;
+  }
+
+  #hintIcon:hover {
+    background-color: #b8860b;
+  }
+  
+  #playerSpeech button, .btn {
+    padding: 8px 12px;
+    width: 100%;
+    font-size: 1rem;
+    background: #ffcc33;
+    border: none;
+    border-radius: 8px;
+    color: #5a3e00;
+    cursor: pointer;
+    font-weight: bold;
+    box-shadow: 0 3px 0 #b38f00;
+    transition: background-color 0.3s, box-shadow 0.3s;
+  }
+  
+  #playerSpeech button:hover, .btn:hover {
+    background: #ffd54f;
+    box-shadow: 0 1px 0 #b38f00;
+  }
+  
+  .btn{
+    margin-top: 1rem;
+  }
+
+  #resultText{
+    margin-bottom: 1rem;
+    font-size: 2.1rem;
+    font-weight: bold;
+    color: #4a3c2d;
+  }
+  #scoreBoard {
+    font-size: 1rem;
+    color: #888;
+    margin-bottom: 0.5rem;
+    font-weight: normal;
+  }
+
+  /* NOVÉ: Zvýraznění inputu a tlačítka při chybě */
+
+.spoiler-link {
+  color: #1565c0;
+  text-decoration: underline;
+  cursor: pointer;
+  font-weight: bold;
+}
+.spoiler-link:hover {
+  color: #0d47a1;
+}
+#answerImageContainer img {
+  max-width: 100%;
+  max-height: 300px;
+  display: block;
+  margin: 1rem auto 0 auto;
+}
+  #answerContainer.has-error input,
+  #answerContainer.has-error button {
+    border-color: #b22222 !important; /* !important pro přepsání :focus stylů */
+    background-color: #ffe8e8dd !important;
+  }
+  
+  /* Nový obal pro input a nápovědu */
+  .answer-input-group {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+  }
+
+  #hintIcon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background-color: #daa520;
+    color: white;
+    font-weight: bold;
+    font-size: 1.2rem;
+    cursor: pointer;
+    flex-shrink: 0; /* Zabrání zmenšení ikony */
+  }
+
+  #hintIcon:hover {
+    background-color: #b38f00;
+  }
+
+  /* Styly pro modální okno */
+  .modal {
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .modal-content {
+    /*background-image: url('assets/parchment.png');*/
+    background-size: cover;
+    background-color: #fff8dc; /* Béžová jako záložní barva */
+    color: #4a3c2d;
+    padding: 50px;
+    border: 10px solid #daa520;
+    border-radius: 15px; /* Sjednocení s login boxem */
+    width: 80%;
+    max-width: 500px;
+    text-align: center;
+    position: relative;
+    font-size: 1.5rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); /* Přidání stínu */
+  }
+
+  .close-button {
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    color: #8b4513;
+    font-size: 35px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+
+  .close-button:hover {
+    color: #cd853f;
+  }
+
+  /* Odpověď a nápověda */
+  #answerContainer {
+    position: absolute;
+    bottom: 45%;
+    left: 48%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 20px;
+    align-items: center;
+    width: 80%;
+  }
+
+  #hintButton {
+    font-size: 0.9rem;
+    padding: 8px 15px;
+    cursor: pointer;
+    background: #8a6d3b; /* Tmavší pergamenová */
+    border: none;
+    border-radius: 6px;
+    color: white;
+    font-weight: bold;
+    box-shadow: 0 3px 0 #5a4a2a;
+    transition: all 0.2s;
+  }
+
+  #hintButton:hover {
+    background: #a08252;
+    box-shadow: 0 2px 0 #5a4a2a;
+    transform: translateY(-1px);
+  }
+  
+  #answer {
+    padding: 10px;
+    border: 2px solid #daa520;
+    border-radius: 6px;
+    background-color: #fff8dc;
+    color: #333;
+  }
+  
+  /* Overlay pro správnou/špatnou odpověď */
+  #floatingResultBox {
+  position: fixed;
+  top: 2rem;
+  right: 2rem;
+  z-index: 1200;
+  background: rgba(255,248,220,0.98);
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.12);
+  padding: 1.2rem 1.5rem 1rem 1.5rem;
+  text-align: center;
+  min-width: 180px;
+  max-width: 250px;
+  display: none;
+}
+#floatingResultBox .btn {
+  margin-top: 0;
+  margin-bottom: 0.5rem;
+}
+#floatingResultText {
+    margin-top: 0.7rem;
+    font-weight: bold;
+}
+
+.btn-green{
+  background-color: green;
+  color: white;
+  box-shadow: 0 3px 0 #0a3d1f !important;
+}
+
+.btn-green:hover{
+  background-color: green;
+  color: white;
+  box-shadow: 0 1px 0 #0a3d1f !important;
+}
+
+.result-win {
+    color: green;
+}
+.result-lose {
+    color: red;
+}
+
+#playerOverlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 50vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 1100;
+    opacity: 0;
+    transition: opacity 0.6s;
+  }
+  #playerOverlay.overlay-wrong {
+    opacity: 1;
+    background: linear-gradient(90deg, rgba(220,0,0,0.45) 0%, rgba(220,0,0,0.15) 60%, rgba(220,0,0,0) 100%);
+    animation: overlayFade 0.6s;
+  }
+  #playerOverlay.overlay-correct {
+    opacity: 1;
+    background: linear-gradient(90deg, rgba(0,180,80,0.38) 0%, rgba(0,180,80,0.12) 60%, rgba(0,180,80,0) 100%);
+    animation: overlayFade 0.6s;
+  }
+  @keyframes overlayFade {
+    0% { opacity: 0; }
+    10% { opacity: 1; }
+    80% { opacity: 1; }
+    100% { opacity: 0; }
+  }
+
+  /* Konfety */
+  #confetti {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    font-size: 3rem;
+    transform: translate(-50%, -50%);
+    display: none;
+    pointer-events: none;
+    z-index: 20;
+  }
+  
+  
+  /* Animace */
+  .shake {
+    animation: shake 0.3s;
+  }
+  
+  @keyframes shake {
+    0% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    50% { transform: translateX(5px); }
+    75% { transform: translateX(-5px); }
+    100% { transform: translateX(0); }
+  }
+
+  /* Boxík s hláškou nad nepřítelem */
+  .enemy-message {
+    position: absolute;
+    top: 20%;
+    right: 20%;
+    background: rgba(255, 255, 255, 0.9);
+    border: 2px solid #ff6b6b;
+    border-radius: 15px;
+    padding: 15px 25px;
+    font-size: 1.2em;
+    font-weight: bold;
+    color: #333;
+    text-align: center;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    z-index: 100;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.3s, transform 0.3s;
+    pointer-events: none;
+    max-width: 300px;
+    min-width: 200px;
+  }
+
+  .enemy-message.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Šipka směřující dolů */
+  .enemy-message::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-width: 10px 10px 0;
+    border-style: solid;
+    border-color: #ff6b6b transparent transparent;
+  }
+
+  /* Styly pro obrázky s otázkami */
+  .question-image {
+    max-width: 40%;  /* Zmenšeno z 90% */
+    max-height: 100px;  /* Zmenšeno z 200px */
+    object-fit: contain;
+    display: block;
+    margin: 0 auto;
+    border-radius: 10px;
+
+  }
+
+  /* Upravíme bublinu pro lepší zobrazení menších obrázků */
+  #enemySpeech {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px;  /* Zmenšeno z 15px */
+    min-height: 80px;  /* Zmenšeno z 100px */
+    text-align: center;
+  }
+
+  /* Styly pro text otázky nad obrázkem */
+  .question-text {
+    font-size: 1.2em;
+    font-weight: bold;
+    margin-bottom: 15px;
+    color: #333;
+    text-align: center;
+    width: 100%;
+  }
+
+  /* Úprava pro obrázek s otázkou */
+  .question-image {
+    max-width: 250px;  /* Pevná šířka pro konzistenci */
+    max-height: 150px;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto;
+    border-radius: 8px;
+    padding: 8px;
+  }
+
+  /* Úprava bubliny pro lepší zobrazení obsahu */
+  #enemySpeech {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+    min-height: 120px;
+    text-align: center;
+    box-sizing: border-box;
+  }

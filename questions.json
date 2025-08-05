@@ -1,0 +1,32 @@
+[
+  {
+    "q": "Limita?",
+    "a": "0",
+    "h": "Existuje. Reálné číslo.",
+    "image": "assets/questions/1.png"
+  },
+  {
+    "q": "Limita?",
+    "a": "0",
+    "h": "Existuje. Reálné číslo.",
+    "image": "assets/questions/2.png"
+  },
+  {
+    "q": "Součet řady?",
+    "a": "1/2",
+    "h": "Existuje. Řada konverguje.",
+    "image": "assets/questions/3.png"
+  },
+  {
+    "q": "xxx?",
+    "a": "",
+    "h": "Existuje. Reálné číslo.",
+    "image": "assets/questions/4.png"
+  },
+  {
+    "q": "xxx?",
+    "a": "",
+    "h": "Existuje. Reálné číslo.",
+    "image": "assets/questions/5.png"
+  }
+]

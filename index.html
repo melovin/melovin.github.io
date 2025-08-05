@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="cs">
+
+  <head>
+    <meta charset="UTF-8" />
+    <title>Rytíř Isibalo vs. Drak z FITu</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  </head>
+
+  <body>
+    <div id="login" class="visible">
+      <div class="login-box">
+        <h1>Vstup do království Isibalo</h1>
+        <div class="input-group">
+          <p class="login_text">Zadej tajný kód:</p>
+          <input id="codeInput" type="text" placeholder="Kód" autocomplete="off" autofocus />
+          <button onclick="checkCode()">Vstoupit</button>
+        </div>
+        <p id="error"></p>
+        <p class="info">Pro lepší zážitek si zapni zvuk 🎧</p>
+      </div>
+    </div>
+
+    <div id="game" class="hidden">
+  <div id="playerOverlay"></div>
+  <div id="floatingResultBox" style="display:none; position:fixed; top:2rem; left:50%; transform:translateX(-50%); z-index:1200; text-align:center;">
+    <button id="floatingCertificateBtn" class="btn btn-green" style="display:none;">Stáhnout certifikát</button>
+    <button id="floatingRestartBtn" class="btn">Opakovat hru</button>
+    <button id="floatingQuestionsBtn" class="btn">Stáhnout otázky</button>
+    <div id="floatingResultText" style="margin-top:0.7rem; font-weight:bold;"></div>
+  </div>
+      <div id="playerLives" class="lives-container top-left"></div>
+      <div id="enemyLives" class="lives-container top-right"></div>
+
+      <div id="mainCharacter" class="character bottom-left">
+        <div class="speech-bubble" id="playerSpeech">
+          <div id="answerContainer">
+            <div class="answer-input-group">
+              <input id="answer" type="text" placeholder="Tvá odpověď..." autocomplete="off">
+              <div id="hintIcon" class="hidden">?</div>
+            </div>
+            <button onclick="submitAnswer()">Odpovědět</button>
+          </div>
+        </div>
+        <img src="assets/main_character.png" alt="Rytíř Isibalo" />
+      </div>
+
+      <div id="enemy" class="character bottom-right">
+        <div class="speech-bubble" id="enemySpeech"></div>
+        <img id="enemyImg" src="assets/enemy.png" alt="Drak z FITu" />
+      </div>
+
+      <div id="confetti">🎉 SPRÁVNĚ! 🎉</div>
+
+      <!-- Nový prvek pro zobrazení hlášek -->
+      <div id="enemyMessage" class="enemy-message"></div>
+
+      <!-- Zvukové efekty -->
+      <audio id="correctSound" src="assets/music/next_level.mp3"></audio>
+      <audio id="fireSound" src="assets/music/dragon_fire.mp3"></audio>
+      <audio id="gameOverSound" src="assets/music/game_over.mp3"></audio>
+      <audio id="victorySound" src="assets/music/victory.mp3"></audio>
+      <audio id="bgMusic" loop>
+        <source src="assets/music/background.mp3" type="audio/mp3">
+      </audio>
+
+      <!-- Modální okno pro nápovědu -->
+      <div id="hintModal" class="modal hidden">
+        <div class="modal-content">
+          <span class="close-button">&times;</span>
+          <p id="hintText"></p>
+<a id="showAnswerLink" class="spoiler-link" href="#" style="display:block; margin-top:1rem; text-decoration:underline; cursor:pointer;">POZOR SPOILER! Zobrazit odpověď (a případně postup).</a>
+<div id="answerImageContainer" style="margin-top:1rem;"></div>
+        </div>
+      </div>
+
+      <!-- Modální okno pro výsledek hry -->
+      <div id="resultModal" class="modal hidden">
+        <div class="modal-content">
+          <span class="close-button" id="closeResultBtn">&times;</span>
+          <p id="resultText"></p>
+          <div id="scoreBoard"></div>
+          <button id="downloadCertificateBtn" class="btn btn-green">Stáhnout certifikát</button>
+          <button id="restartGameBtn" class="btn">Opakovat hru</button>
+          <button id="downloadQuestionsBtn" class="btn">Stáhnout otázky</button>
+        </div>
+      </div>
+
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+      <script src="script.js"></script>
+  </body>
+
+</html>
