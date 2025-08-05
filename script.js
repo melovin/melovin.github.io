@@ -1,7 +1,7 @@
 // Přidáme na začátek souboru
 let usedHint = false;
 
-const correctCode = "isibalo123";
+const correctCode = "isibalo";
 let questions = [];
 
 let current = 0;
