@@ -2,31 +2,61 @@
   {
     "q": "Limita?",
     "a": "0",
-    "h": "Existuje. Reálné číslo.",
+    "h": "Existuje. Reálné celé číslo.",
     "image": "assets/questions/1.png"
   },
   {
     "q": "Limita?",
     "a": "0",
-    "h": "Existuje. Reálné číslo.",
+    "h": "Existuje. Reálné celé číslo.",
     "image": "assets/questions/2.png"
   },
   {
     "q": "Součet řady?",
     "a": "1/2",
-    "h": "Existuje. Řada konverguje.",
+    "h": "Existuje. Řada konverguje. Zlomek. Zlomek zapisujte jako a/b.",
     "image": "assets/questions/3.png"
   },
   {
-    "q": "xxx?",
-    "a": "",
-    "h": "Existuje. Reálné číslo.",
+    "q": "Vypočítejte.",
+    "a": "7/2",
+    "h": "Existuje. Reálné číslo. Zlomek. Zlomek zapisujte jako a/b.",
     "image": "assets/questions/4.png"
   },
   {
-    "q": "xxx?",
-    "a": "",
-    "h": "Existuje. Reálné číslo.",
+    "q": "Vypočítejte.",
+    "a": "9",
+    "h": "Existuje. Reálné celé číslo.",
     "image": "assets/questions/5.png"
+  },
+  {
+    "q": "Vypočítejte.",
+    "a": "8",
+    "h": "Existuje. Reálné celé číslo.",
+    "image": "assets/questions/6.png"
+  },
+  {
+    "q": "Uričtý integrál?",
+    "a": "2",
+    "h": "Existuje. Reálné celé číslo.",
+    "image": "assets/questions/7.png"
+  },
+  {
+    "q": "Obsah útvaru?",
+    "a": "8/3",
+    "h": "Existuje. Zlomek. Zlomek zapisujte jako a/b.",
+    "image": "assets/questions/8.png"
+  },
+  {
+    "q": "Objem tělesa?",
+    "a": "20",
+    "h": "Existuje. Reálné celé číslo.",
+    "image": "assets/questions/9.png"
+  },
+  {
+    "q": "Určitý integrál?",
+    "a": "73/2",
+    "h": "Existuje. Zlomek. Zlomek zapisujte jako a/b.",
+    "image": "assets/questions/10.png"
   }
 ]
