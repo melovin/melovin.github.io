@@ -1,4 +1,3 @@
-// Přidáme na začátek souboru
 let usedHint = false;
 
 const correctCode = "isibalo";
@@ -25,11 +24,9 @@ const closeModalButton = document.querySelector('.close-button');
 const enemyMessage = document.getElementById('enemyMessage');
 let messageTimeout;
 
-// Seznamy hlášek pro draka
 let availablePlayerHitMessages = [];
 let availableEnemyHitMessages = [];
 
-// Načtení otázek a hlášek ze souborů
 function loadGameData() {
   return Promise.all([
     fetch('questions.json').then(r => r.json()),
@@ -47,25 +44,21 @@ function loadGameData() {
   });
 }
 
-// Funkce pouze zamíchá pole, případně další inicializace (pole jsou už načtena z JSON)
 function initializeMessages() {
     shuffleArray(availablePlayerHitMessages);
     shuffleArray(availableEnemyHitMessages);
 }
-
-// Globální funkce pro konfety
 function fireConfetti() {
   if (typeof confetti === 'function') {
     confetti({
       particleCount: 120,
       spread: 160,
       origin: { y: 0.6 },
-      scalar: 2,        // zvětšení částic
-      startVelocity: 80,      // větší rychlost nahoru
-      gravity: 0.6,    // zvětšení gravitace
+      scalar: 2,        
+      startVelocity: 80,      
+      gravity: 0.6,    
     });
   
-    // další výbuch o půl sekundy později
     setTimeout(() => {
       confetti({
         particleCount: 150,
@@ -75,19 +68,17 @@ function fireConfetti() {
       });
     }, 500);
   
-    // třetí pro extra efekt
     setTimeout(() => {
       confetti({
         particleCount: 200,
         spread: 180,
         origin: { y: 0.7 },
-        scalar: 2.5     // ještě větší
+        scalar: 2.5
       });
     }, 1000);
   }
 }
 
-// Pomocná funkce pro zamíchání pole
 function shuffleArray(array) {
     for (let i = array.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
@@ -95,27 +86,20 @@ function shuffleArray(array) {
     }
 }
 
-// Upravená funkce pro získání náhodné zprávy
 function getRandomMessage(messageArray) {
     if (messageArray.length === 0) {
-        // Pokud jsme vyčerpali všechna hlášky, znovu inicializujeme
         initializeMessages();
-        // A znovu získáme pole (v opačném pořadí, abychom měli jistotu, že použijeme všechna)
         messageArray = messageArray === availablePlayerHitMessages 
             ? availablePlayerHitMessages 
             : availableEnemyHitMessages;
     }
-    // Vrátíme a odstraníme poslední prvek z pole
     return messageArray.pop();
 }
 
-// Funkce pro zobrazení zprávy nad nepřítelem
 function showEnemyMessage(message, duration = 5000) {  
-  // Zrušíme případný předchozí timeout
   if (messageTimeout) {
     clearTimeout(messageTimeout);
     enemyMessage.classList.remove('visible');
-    // Počkáme chvíli, než začneme s novou animací
     setTimeout(() => {
       showMessageNow(message, duration);
     }, 100);
@@ -124,19 +108,16 @@ function showEnemyMessage(message, duration = 5000) {
   }
 }
 
-// Pomocná funkce pro skutečné zobrazení zprávy
 function showMessageNow(message, duration) {
   enemyMessage.textContent = message;
   enemyMessage.classList.add('visible');
   
-  // Skryjeme zprávu po dané době
   messageTimeout = setTimeout(() => {
     enemyMessage.classList.remove('visible');
     messageTimeout = null;
   }, duration);
 }
 
-// Odstranění chybového stavu při kliknutí do inputu
 document.getElementById('codeInput').addEventListener('focus', () => {
   const inputGroup = document.querySelector('.input-group');
   document.getElementById('codeInput').classList.remove('input-error');
@@ -166,12 +147,9 @@ function checkCode() {
   } else {
     document.getElementById('error').innerText = 'Špatný kód, zkus to znovu.';
     
-    // Přidání tříd pro efekt chyby
     codeInput.classList.add('input-error');
     inputGroup.classList.add('shake');
     inputGroup.classList.add('has-error'); 
-
-    // Odebrání třídy pro animaci po jejím dokončení
     setTimeout(() => {
       inputGroup.classList.remove('shake');
     }, 500); 
@@ -182,33 +160,29 @@ let shownQuestions = [];
 
 function showQuestion() {
   if (enemyLives <= 0) {
-    endGame(true); // výhra
+    endGame(true); 
     return;
   }
   if (playerLives <= 0) {
-    endGame(false); // prohra
+    endGame(false); 
     return;
   }
   if (current >= questions.length) {
-    endGame('draw'); // remíza
+    endGame('draw'); 
     return;
   }
 
   const question = questions[current];
   let content = '';
 
-  // Uložení zobrazené otázky a správné odpovědi (pokud ještě nebyla)
   if (question && !shownQuestions.some(q => q.questionIndex === current + 1)) {
     let questionIndex = current + 1;
     shownQuestions.push({ odpoved: question.a, questionIndex });
   }
-
-  // Přidáme text otázky, pokud existuje
   if (question.q) {
       content += `<div class="question-text">${question.q}</div>`;
   }
   
-  // Přidáme obrázek, pokud existuje
   if (question.image) {
       content += `<img src="${question.image}" alt="Příklad" class="question-image">`;
   } else if (!question.q) {
@@ -220,7 +194,7 @@ function showQuestion() {
   answerInput.focus();
   usedHint = false;
   hintIcon.classList.add('hidden');
-  wrongAnswersOnCurrentQuestion = 0; // Reset počtu špatných odpovědí
+  wrongAnswersOnCurrentQuestion = 0; 
 }
 
 function submitAnswer() {
@@ -241,42 +215,34 @@ function submitAnswer() {
   const isCorrect = answer.toLowerCase() === questions[current].a.toLowerCase();
 
   if (isCorrect) {
-    // Zelený overlay (pouze vizuální efekt)
     if (overlay) {
       overlay.classList.remove('overlay-wrong');
       overlay.classList.add('overlay-correct');
       setTimeout(() => overlay.classList.remove('overlay-correct'), 600);
     }
 
-    // Správná odpověď
     correctSound.play();
     enemyLives -= (usedHint ? 0.5 : 1);
     updateHearts(enemyLives, 'enemyLives');
-
-    // Animace zásahu (žádný oheň, žádný fireSound)
     enemyImage.classList.add('hit');
     
-    // Zobrazíme zprávu o zásahu
     showEnemyMessage(getRandomMessage(availablePlayerHitMessages), 5000);
     
-    // Reset animace po 2 sekundách
     setTimeout(() => {
         enemyImage.classList.remove('hit');
     }, 5000);
 
-    // Další otázka nebo remíza
     current++;
     setTimeout(() => {
       showQuestion();
     }, 2500);
   } else {
-      // Červený overlay (pouze vizuální efekt)
+      
       if (overlay) {
         overlay.classList.remove('overlay-correct');
         overlay.classList.add('overlay-wrong');
         setTimeout(() => overlay.classList.remove('overlay-wrong'), 600);
       }
-      // Špatná odpověď
       if (fireSound) fireSound.play();
       enemyImage.src = hitEnemySrc;
       enemyImage.classList.add('hit');
@@ -288,16 +254,13 @@ function submitAnswer() {
       updateHearts(playerLives, 'playerLives');
       wrongAnswersOnCurrentQuestion++;
 
-      // Animace zásahu hráče
       mainCharacter.classList.add('hit');
       setTimeout(() => {
           mainCharacter.classList.remove('hit');
       }, 500);
       
-      // Zpráva o špatné odpovědi
       showEnemyMessage(getRandomMessage(availableEnemyHitMessages), 5000);
       
-      // Zobrazíme nápovědu po 2 špatných odpovědích
       if (wrongAnswersOnCurrentQuestion >= 2) {
           hintIcon.classList.remove('hidden');
       }
@@ -307,7 +270,6 @@ function submitAnswer() {
       }
   }
 
-  // Vyčistíme input
   answerInput.value = '';
   answerInput.focus();
   return false;
@@ -316,7 +278,6 @@ function submitAnswer() {
 function showHint() {
   hintModal.classList.remove('hidden');
   hintText.textContent = questions[current].h || 'Nápověda není k dispozici.';
-  // Reset spoiler link a obrázku
   const showAnswerLink = document.getElementById('showAnswerLink');
   const answerImageContainer = document.getElementById('answerImageContainer');
   if (showAnswerLink) showAnswerLink.style.display = '';
@@ -324,7 +285,6 @@ function showHint() {
   if (showAnswerLink) {
     showAnswerLink.onclick = function(e) {
       e.preventDefault();
-      // Zobraz obrázek odpovědi podle čísla otázky (index + 1)
       const img = document.createElement('img');
       const imgSrc = `assets/answers/${current+1}.png`;
       img.src = imgSrc;
@@ -342,7 +302,6 @@ function showHint() {
   usedHint = true;
 }
 
-// Event Listeners pro modální okno
 hintIcon.addEventListener('click', showHint);
 
 closeModalButton.addEventListener('click', () => {
@@ -355,7 +314,6 @@ window.addEventListener('click', (event) => {
   }
 });
 
-// Funkce pro správné navázání eventů na aktuální input a hintIcon
 function bindAnswerInputEvents() {
   window.answerInput = document.getElementById('answer');
   window.answerContainer = document.getElementById('answerContainer');
@@ -378,7 +336,6 @@ function bindAnswerInputEvents() {
   }
 }
 
-// Přidání odeslání pomocí Enteru pro login input
 const codeInput = document.getElementById('codeInput');
 if (codeInput) {
   codeInput.addEventListener('keyup', function(event) {
@@ -389,12 +346,10 @@ if (codeInput) {
   });
 }
 
-// První navázání eventů při načtení stránky
 bindAnswerInputEvents();
 
 function endGame(result) {
   window._lastResult = result;
-  // Skryj floating box při zobrazení modálního okna
   const floatingBox = document.getElementById('floatingResultBox');
   if (floatingBox) floatingBox.style.display = 'none';
   gameOver = true;
@@ -404,7 +359,6 @@ function endGame(result) {
   const resultModal = document.getElementById('resultModal');
   const resultText = document.getElementById('resultText');
 
-  // Přidej poslední otázku do exportu, pokud tam ještě není
   const lastIndex = current;
   if (!shownQuestions.some(q => q.questionIndex === lastIndex + 1) && questions[lastIndex]) {
     shownQuestions.push({ odpoved: questions[lastIndex].a, questionIndex: lastIndex + 1 });
@@ -413,13 +367,10 @@ function endGame(result) {
   let text = '';
   if (result === true) {
     text = "Vyhráli jste!</br>Porazili jste draka.";
-    // Zastav pozadí hudbu, spusť vítěznou
     if (bgMusic) bgMusic.pause();
     victorySound.play();
     resultText.style.color = 'green';
-    // Spusť konfety
     fireConfetti();
-    // Po dohrání vítězné hudby spusť znovu pozadí hudbu
     if (bgMusic) {
       victorySound.onended = () => {
         bgMusic.currentTime = 0;
@@ -436,9 +387,7 @@ function endGame(result) {
     resultText.style.color = '';
   }
   resultText.innerHTML = text;
-  // Přidej skóre do modálního okna
   document.getElementById('scoreBoard').innerHTML = `<b>Vaše skóre:</b> ${playerLives} &nbsp; <b>Skóre nepřítele:</b> ${enemyLives}`;
-  // Zobraz/skrýt tlačítko certifikátu podle výsledku
   const certBtn = document.getElementById('downloadCertificateBtn');
   if (certBtn) {
     if (result === true) {
@@ -451,16 +400,12 @@ function endGame(result) {
   playerSpeech.style.display = 'none';
 }
 
-// Zavření modálního okna výsledku
 const closeResultBtn = document.getElementById('closeResultBtn');
 if (closeResultBtn) {
   closeResultBtn.addEventListener('click', () => {
     document.getElementById('resultModal').classList.add('hidden');
-    // DEBUG
-    console.log('Křížek kliknut! window._lastResult:', window._lastResult);
     const floatingBox = document.getElementById('floatingResultBox');
     const floatingText = document.getElementById('floatingResultText');
-    console.log('floatingBox:', floatingBox, 'floatingText:', floatingText);
     if (floatingBox && floatingText) {
       floatingBox.style.display = 'block';
       if (window._lastResult === true) {
@@ -473,23 +418,17 @@ if (closeResultBtn) {
         floatingText.textContent = 'Remíza!';
         floatingText.style.color = '';
       }
-      // Certifikát pouze při výhře
       const floatingCertBtn = document.getElementById('floatingCertificateBtn');
       if (floatingCertBtn) {
         if (window._lastResult === true) floatingCertBtn.style.display = '';
         else floatingCertBtn.style.display = 'none';
       }
-      // DEBUG
-      console.log('Floating box by měl být vidět s textem:', floatingText.textContent);
     }
   });
 }
-
-// Floating certifikát tlačítko
 const floatingCertBtn = document.getElementById('floatingCertificateBtn');
 if (floatingCertBtn) {
   floatingCertBtn.addEventListener('click', () => {
-    // Spustí stejnou funkci jako hlavní certifikát tlačítko
     if (typeof downloadCertificate === 'function') {
       downloadCertificate();
     } else if (document.getElementById('downloadCertificateBtn')) {
@@ -498,7 +437,6 @@ if (floatingCertBtn) {
   });
 }
 
-// Floating otázky tlačítko
 const floatingQuestionsBtn = document.getElementById('floatingQuestionsBtn');
 if (floatingQuestionsBtn) {
   floatingQuestionsBtn.addEventListener('click', () => {
@@ -510,7 +448,6 @@ if (floatingQuestionsBtn) {
   });
 }
 
-// Floating restart tlačítko
 const floatingRestartBtn = document.getElementById('floatingRestartBtn');
 function resetGameState() {
   gameOver = false;
@@ -523,7 +460,6 @@ function resetGameState() {
   shownQuestions = [];
   updateHearts(playerLives, 'playerLives');
   updateHearts(enemyLives, 'enemyLives');
-  // Pokud je pozadí hudba pauznutá, spusť ji znovu
   const bgMusic = document.getElementById('bgMusic');
   if (bgMusic && bgMusic.paused) {
     bgMusic.currentTime = 0;
@@ -540,8 +476,6 @@ if (floatingRestartBtn) {
   });
 }
 
-
-// Stažení certifikátu
 const downloadCertificateBtn = document.getElementById('downloadCertificateBtn');
 if (downloadCertificateBtn) {
   downloadCertificateBtn.addEventListener('click', () => {
@@ -554,7 +488,6 @@ if (downloadCertificateBtn) {
   });
 }
 
-// Restart hry přes modální okno
 const restartGameBtn = document.getElementById('restartGameBtn');
 if (restartGameBtn) {
   restartGameBtn.addEventListener('click', () => {
@@ -567,7 +500,6 @@ if (restartGameBtn) {
   });
 }
 
-// Stáhnout otázky a odpovědi jako ZIP
 const downloadQuestionsBtn = document.getElementById('downloadQuestionsBtn');
 if (downloadQuestionsBtn) {
   downloadQuestionsBtn.addEventListener('click', async () => {
@@ -575,12 +507,9 @@ if (downloadQuestionsBtn) {
     for (let i = 0; i < shownQuestions.length; i++) {
       const q = shownQuestions[i];
       const folder = JSZipInstance.folder((i + 1).toString());
-      // Přidat answer.txt
       folder.file('answer.txt', q.odpoved);
-      // Přidat obrázek, pokud existuje
       if (typeof q.questionIndex !== 'undefined') {
         try {
-          // Vždy použij správnou cestu k obrázku podle čísla otázky
           const imgFile = q.questionIndex + '.png';
           const imgUrl = window.location.origin + window.location.pathname.replace(/\/[^\/]*$/, '/') + 'assets/questions/' + imgFile;
           const response = await fetch(imgUrl);
@@ -589,7 +518,6 @@ if (downloadQuestionsBtn) {
             folder.file(imgFile, blob);
           }
         } catch (err) {
-          // Pokud obrázek nelze načíst, složka bude obsahovat jen answer.txt
         }
       }
     }
@@ -611,7 +539,6 @@ function updateHearts(lives, containerId) {
     const container = document.getElementById(containerId);
     container.innerHTML = '';
 
-    // Resetujeme stav použití nápovědy pro novou otázku
     if (containerId === 'enemyLives') {
         usedHint = false;
     }
@@ -642,7 +569,6 @@ function updateHearts(lives, containerId) {
         container.appendChild(img);
     }
 
-    // Přidání třesení na kontejner se srdíčky
     container.classList.add('shake');
     setTimeout(() => container.classList.remove('shake'), 500);
 }
@@ -652,7 +578,6 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('game').classList.add('hidden');
   loadGameData();
 
-  // Nastavíme hlasitost všech zvuků na 20 %
   const soundIds = ['correctSound', 'fireSound', 'gameOverSound', 'victorySound', 'bgMusic'];
   soundIds.forEach(id => {
     const el = document.getElementById(id);
